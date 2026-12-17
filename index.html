@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rayyan Shaikh portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science student who builds AI agents and full-stack products, with a light motorsport theme. It opens with a start-lights intro, then a hero with an animated racing circuit and a live telemetry readout, a sideways-scrolling track of project cards, animated stats, a skills setup sheet and contact links. Dark carbon look with condensed racing type, a blue accent and lots of motion, like a race team or driver website.">
+<meta name="description" content="Rayyan Shaikh, CSE undergrad at IIIT Dharwad building AI agents, RAG systems and the products around them.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- start lights intro -->
+<div id="lights" aria-hidden="true">
+  <div class="gantry">
+    <div class="pod"><i></i><i></i></div>
+    <div class="pod"><i></i><i></i></div>
+    <div class="pod"><i></i><i></i></div>
+    <div class="pod"><i></i><i></i></div>
+    <div class="pod"><i></i><i></i></div>
+  </div>
+  <p class="lo">Lights out</p>
+  <button type="button" id="skip">Skip</button>
+</div>
+
+<div id="wipe" aria-hidden="true"><span>RS 03</span></div>
+
+<div id="cursor" aria-hidden="true"><span class="dot"></span><span class="ring"></span></div>
+
+<!-- rev-light scroll progress -->
+<div id="revs" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a class="logo" href="#top" aria-label="Rayyan Shaikh, back to top"><b>RS</b><span>03</span></a>
+  <div class="navlinks">
+    <a href="#on-track">On track</a>
+    <a href="#off-track">Off track</a>
+    <a href="#garage">Garage</a>
+    <a href="#radio">Team radio</a>
+  </div>
+  <button type="button" id="menuBtn" class="mag" aria-expanded="false" aria-controls="menu">Menu</button>
+</nav>
+
+<div id="menu" role="dialog" aria-label="Menu" hidden>
+  <a href="#top">Start</a>
+  <a href="#on-track">On track</a>
+  <a href="#off-track">Off track</a>
+  <a href="#garage">Garage</a>
+  <a href="#radio">Team radio</a>
+</div>
+
+<header id="top" class="hero">
+  <canvas id="warp" aria-hidden="true"></canvas>
+  <div class="speed" aria-hidden="true"></div>
+  <div class="ghost" aria-hidden="true">03</div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="label"><span class="num">03</span> Team ORION · IIIT Dharwad</p>
+      <h1 class="name"><span class="ln">Rayyan</span><span class="ln">Shaikh</span></h1>
+      <p class="lede">I build AI agents, retrieval systems and the products around them. Third-year CSE undergrad with a minor in Generative AI.</p>
+      <div class="cta">
+        <a class="btn primary mag" href="#on-track">See my work</a>
+        <a class="btn ghost mag" href="https://github.com/rayyanshk03">GitHub</a>
+      </div>
+    </div>
+
+    <div class="circuit" aria-label="An animated racing circuit with three sectors named Agents, Retrieval and LLM systems">
+      <svg viewBox="0 0 600 460" id="track">
+        <defs>
+          <linearGradient id="kerb" x1="0" x2="1"><stop offset="0" stop-color="#2f8cff"/><stop offset="1" stop-color="#7fb8ff"/></linearGradient>
+          <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <path id="tpath" d="M120 380 C60 380 40 320 70 270 C100 220 170 230 200 190 C230 150 170 120 190 80 C210 40 300 40 340 70 C380 100 360 150 410 160 C470 172 540 140 560 200 C580 260 520 290 470 300 C420 310 430 360 380 390 C330 420 200 380 120 380 Z" fill="none"/>
+        <use href="#tpath" stroke="#1c1d24" stroke-width="30" stroke-linejoin="round"/>
+        <use href="#tpath" stroke="#2a2b33" stroke-width="22" stroke-linejoin="round"/>
+        <use href="#tpath" id="draw" stroke="url(#kerb)" stroke-width="3" stroke-linejoin="round"/>
+        <g id="sectors"></g>
+        <line x1="104" y1="366" x2="104" y2="394" stroke="#f2f2f0" stroke-width="4" stroke-dasharray="4 4"/>
+        <circle id="carGlow" r="16" fill="#2f8cff" opacity=".55" filter="url(#blur)"/>
+        <circle id="car" r="7" fill="#ffffff"/>
+      </svg>
+      <div class="hud">
+        <div><span>Lap</span><b id="lap">1</b></div>
+        <div><span>Lap time</span><b id="ltime">0:00.000</b></div>
+        <div><span>Sector</span><b id="sec">Agents</b></div>
+        <div><span>Speed</span><b id="spd">0</b><em>km/h</em></div>
+      </div>
+    </div>
+  </div>
+  <p class="scrollcue" aria-hidden="true">Scroll to start</p>
+</header>
+
+<div class="ticker" aria-label="Focus areas">
+  <div class="row"><div class="belt" id="belt1"></div></div>
+  <div class="row rev"><div class="belt" id="belt2"></div></div>
+</div>
+
+<section id="on-track" class="htrack">
+  <div class="pin">
+    <div class="head">
+      <h2>On track</h2>
+      <p>What I've built and am building, from research benchmarks to agents with memory.</p>
+    </div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<section class="band stats" aria-label="Telemetry">
+  <div class="wrap statrow" id="stats"></div>
+</section>
+
+<section id="off-track" class="band">
+  <div class="wrap">
+    <h2>Off track</h2>
+    <div class="split">
+      <div class="tile about">
+        <p class="big">I'm a builder first. I like turning an idea into a working demo over a weekend, then making it good enough to hand to someone.</p>
+        <p>I study Computer Science at IIIT Dharwad with a minor in Generative AI, split my time between Pune and Dharwad, and build under the name Team ORION with friends from hackathons.</p>
+        <p>Right now I'm deep in LLM systems: agents with long-term memory, retrieval that knows when to stop searching, and evaluation that checks models against people.</p>
+      </div>
+      <div class="tiles">
+        <a class="tile link mag" href="https://www.youtube.com/@orion_axis">
+          <span class="k">YouTube</span><b>@orion_axis</b><i aria-hidden="true">↗</i>
+        </a>
+        <div class="tile">
+          <span class="k">Drone team</span><b>Navigation lead</b>
+          <p>I lead the navigation subsystem of our college UAV, on ROS 2 Jazzy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="garage" class="band dark2">
+  <div class="wrap">
+    <h2>Garage</h2>
+    <p class="sub">My setup sheet: the tools I reach for.</p>
+    <div class="setup" id="setup"></div>
+  </div>
+</section>
+
+<section id="radio" class="band">
+  <div class="wrap">
+    <p class="label">Team radio</p>
+    <h2 class="radio-h">Box, box.<br>Let's build something.</h2>
+    <p class="sub">I'm open to AI/ML internships, research collaborations and hackathon teams. LinkedIn is the quickest way to reach me.</p>
+    <div class="contact">
+      <a class="mag" href="https://www.linkedin.com/in/rayyan-shaikh-2a6b72308/"><span>LinkedIn</span><b>rayyan-shaikh</b></a>
+      <a class="mag" href="https://github.com/rayyanshk03"><span>GitHub</span><b>@rayyanshk03</b></a>
+      <a class="mag" href="https://www.youtube.com/@orion_axis"><span>YouTube</span><b>@orion_axis</b></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <svg id="finish" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 C200 10 300 55 500 30 C700 5 800 50 1000 25" fill="none" stroke="#2a2b33" stroke-width="10"/>
+    <circle id="fcar" cx="500" cy="30" r="7" fill="#2f8cff"/>
+  </svg>
+  <div class="frow">
+    <span>© 2026 MohammadRayyan Shaikh</span>
+    <span>Built by Team ORION in Pune and Dharwad</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
