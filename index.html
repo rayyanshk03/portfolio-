@@ -295,7 +295,7 @@ body[data-tone=dark] .mono,.open .mono{color:var(--bone)}
   <div id="bigname" aria-hidden="true">RAYYAN</div>
   <div class="ttl"><h1><span class="G">Rayyan</span><span class="S">Shaikh</span></h1><p class="sm">AI / ML engineer · IIIT Dharwad · Class of 2028</p></div>
   <div id="badge" aria-hidden="true"><svg viewBox="0 0 110 110"><defs><path id="bc" d="M55 55 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/></defs><text font-family="Mona Sans,sans-serif" font-weight="800" font-size="10.5" letter-spacing="1.6" fill="#1c1f17"><textPath href="#bc">5× HACKATHON WINNER · 5× HACKATHON WINNER ·</textPath></text></svg><b>5×</b></div>
-  <div id="face"><canvas id="fc" aria-label="Cut-out portrait of Rayyan. Hovering shows him in a racing helmet; scrolling turns the portrait into a neural-network rendering."></canvas></div>
+  <div id="face"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/></filter></svg><canvas id="fc" aria-label="Cut-out portrait of Rayyan. Hovering shows him in a racing helmet; scrolling turns the portrait into a neural-network rendering."></canvas></div>
   <div id="lock"><span class="sm" id="lockl">Hover to try the helmet</span><button id="lk" aria-pressed="false" aria-label="Keep the helmet on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 13.5C3.5 7.7 7.6 4 12.6 4c4.4 0 7.9 3.2 7.9 8.3 0 2.6-.8 4.9-2.2 6.6H7.2c-2.3 0-3.7-2.2-3.7-5.4Z"/><path d="M9 10.5h11.3M9 10.5c0 2 .6 3.4 1.8 4.3h9"/><path d="M5 18.9h12.6"/></svg></button></div>
 </div></section>
 
@@ -430,7 +430,9 @@ const topo=contour($('#topo')),mtopo=contour($('#mtopo')),ftopo=contour($('#fcv'
 /* hero: portrait, helmet on hover, neural view on scroll */
 const fc=$('#fc'),fg=fc.getContext('2d'),pimg=new Image();let HELM=null,hy=0,hp=0;let FW=0,FH=0,neural=null,helmL=null,rad=0,lx=0,ly=0,locked=false,heroOn=true,nr=0;
 const layer=()=>{const d=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas');c.width=FW*d;c.height=FH*d;const g=c.getContext('2d');g.scale(d,d);return [c,g]};
-const buildHero=()=>{if(!pimg.naturalWidth)return;const d=Math.min(2,devicePixelRatio||1);FW=fc.clientWidth;FH=fc.clientHeight;if(!FW)return;fc.width=FW*d;fc.height=FH*d;fg.setTransform(d,0,0,d,0,0);lx=FW*.54;ly=FH*.4;
+const TR={pts:[],prev:null,last:0,m1:document.createElement('canvas'),m2:document.createElement('canvas'),tk:document.createElement('canvas'),intro:0};
+const gooOK='filter' in CanvasRenderingContext2D.prototype;
+const buildHero=()=>{if(!pimg.naturalWidth)return;const d=Math.min(2,devicePixelRatio||1);FW=fc.clientWidth;FH=fc.clientHeight;if(!FW)return;fc.width=FW*d;fc.height=FH*d;fg.setTransform(d,0,0,d,0,0);lx=FW*.54;ly=FH*.4;TR.m1.width=TR.m2.width=FW;TR.m1.height=TR.m2.height=FH;TR.tk.width=FW*d;TR.tk.height=FH*d;TR.tk.getContext('2d').setTransform(d,0,0,d,0,0);if(!TR.intro&&!still)TR.intro=performance.now()+3500;
   const o=document.createElement('canvas');o.width=FW;o.height=FH;const og=o.getContext('2d');og.drawImage(pimg,0,0,FW,FH);let px;try{px=og.getImageData(0,0,FW,FH).data}catch(e){neural=null;drawFace(performance.now());return}
   const [n,ng]=layer();ng.drawImage(pimg,0,0,FW,FH);ng.globalCompositeOperation='source-in';ng.fillStyle='#1c1f17';ng.fillRect(0,0,FW,FH);ng.globalCompositeOperation='source-over';
   const st=Math.max(4,Math.round(FW/90)),lum=(x,y)=>{x=Math.max(0,Math.min(FW-1,x|0));y=Math.max(0,Math.min(FH-1,y|0));const i=(y*FW+x)*4;return px[i+3]<128?-1:(px[i]*.3+px[i+1]*.59+px[i+2]*.11)/255};
@@ -449,7 +451,9 @@ const onHelm=()=>{HELM=himg;{const c=$('#fhelm');c.width=900;c.height=1105;c.get
 const himg=new Image();himg.onload=onHelm;himg.onerror=()=>dispatchEvent(new Event('helm-failed'));himg.src='assets/helmet-rb.webp';
 $('#lock').style.visibility='hidden';
 addEventListener('helm-failed',()=>{$('#lock').style.display='none'});
-const withHelm=(g,now)=>{g.drawImage(pimg,0,0,FW,FH);if(!HELM)return;const r=fc.getBoundingClientRect(),tx=fine?((mx-r.left)/FW-.5):Math.sin(now/1400)*.4,ty=fine?((my-r.top)/FH-.36):0;
+const gimg=new Image();gimg.src='assets/helmet-ghost.webp';
+const withHelm=(g,now)=>{g.drawImage(pimg,0,0,FW,FH);drawHelm(g,now)};
+const drawHelm=(g,now)=>{if(!HELM)return;const r=fc.getBoundingClientRect(),tx=fine?((mx-r.left)/FW-.5):Math.sin(now/1400)*.4,ty=fine?((my-r.top)/FH-.36):0;
   hy+=(Math.max(-1,Math.min(1,tx))*.32-hy)*.08;hp+=(Math.max(-1,Math.min(1,ty))*.12-hp)*.08;const [x,y,w,h]=helmRect(FW,FH);g.save();g.translate(x+w/2+hy*w*.04,y+h*.55+hp*h*.03);g.rotate(hy*.04);g.drawImage(HELM,-w/2,-h*.55,w,h);g.restore()};
 const faceRO=new ResizeObserver(()=>{clearTimeout(faceRO.t);faceRO.t=setTimeout(buildHero,120)});faceRO.observe(fc);
 const heroIO=new IntersectionObserver(es=>heroOn=es[0].isIntersecting);heroIO.observe($('#hero'));
@@ -458,14 +462,23 @@ $('#lk').addEventListener('click',()=>setLock(!locked));
 fc.addEventListener('click',()=>{if(!fine)setLock(!locked)});
 setLock(false);
 function drawFace(now){if(!FW||!pimg.naturalWidth)return;
-  {const pct=still?0:Math.round(clamp((scrollY-innerHeight*.06)/(innerHeight*.55))*100);if(pct!==drawFace.p){drawFace.p=pct;$('#lockl').textContent=pct>1?`Neural view · ${pct}%`:locked?'Helmet on':(fine?'Hover to try the helmet':'Tap to try the helmet')}}fg.clearRect(0,0,FW,FH);if(locked&&HELM)withHelm(fg,now);else fg.drawImage(pimg,0,0,FW,FH);
+  {const pct=still?0:Math.round(clamp((scrollY-innerHeight*.06)/(innerHeight*.55))*100);if(pct!==drawFace.p){drawFace.p=pct;$('#lockl').textContent=pct>1?`Neural view · ${pct}%`:locked?'Helmet on':(fine?'Hover to try the helmet':'Tap to try the helmet')}}fg.clearRect(0,0,FW,FH);const np0=still?0:clamp((scrollY-innerHeight*.06)/(innerHeight*.55));if(HELM&&!locked&&gimg.naturalWidth&&np0<1){fg.globalAlpha=.72*(1-np0);fg.drawImage(gimg,...helmRect(FW,FH));fg.globalAlpha=1}
+  if(locked&&HELM)withHelm(fg,now);else fg.drawImage(pimg,0,0,FW,FH);
   const cx0=FW*.54,cy0=FH*.42,np=still?0:clamp((scrollY-innerHeight*.06)/(innerHeight*.55));nr+=((np*np*(3-2*np))*Math.hypot(FW,FH)-nr)*(still?1:.14);
   if(neural&&nr>1){fg.save();fg.beginPath();fg.arc(cx0,cy0,nr,0,7);fg.clip();fg.clearRect(0,0,FW,FH);fg.drawImage(neural,0,0,FW,FH);fg.restore();if(nr<Math.hypot(FW,FH)*.92){fg.strokeStyle='#c8553d';fg.lineWidth=1.5;fg.beginPath();fg.arc(cx0,cy0,nr,0,7);fg.stroke()}
 }
   if(!HELM||locked)return;
-  const r=fc.getBoundingClientRect();let tx=mx-r.left,ty=my-r.top;const over=fine&&tx>0&&tx<FW&&ty>0&&ty<FH&&now-lastMove<6000;
-  lx+=(tx-lx)*.16;ly+=(ty-ly)*.16;const target=over&&np<.5?Math.min(210,FW*.38):0;rad+=(target-rad)*(still?1:.12);
-  if(rad>1){fg.save();fg.beginPath();fg.arc(lx,ly,rad,0,7);fg.clip();fg.clearRect(0,0,FW,FH);withHelm(fg,now);fg.restore()}}
+  const r=fc.getBoundingClientRect(),dt=Math.min(.05,(now-(TR.last||now))/1000);TR.last=now;
+  let tx=mx-r.left,ty=my-r.top,over=tx>-40&&tx<FW+40&&ty>-40&&ty<FH+40&&now-lastMove<120;
+  if(TR.intro&&now>TR.intro&&now<TR.intro+1100&&!over){const k=(now-TR.intro)/1100,e=k*k*(3-2*k);tx=FW*(.2+.68*e);ty=FH*(.36-.2*Math.sin(e*Math.PI)+.08*e);over=true}
+  if(over&&np<.5&&!still){if(TR.prev){const dx=tx-TR.prev[0],dy=ty-TR.prev[1],dd=Math.hypot(dx,dy),n=Math.min(40,Math.ceil(dd/5));const rr=Math.min(FW*.13,16+dd*1.15);for(let i=1;i<=n;i++)TR.pts.push({x:TR.prev[0]+dx*i/n,y:TR.prev[1]+dy*i/n,r:rr*(.85+Math.random()*.3),l:1})}TR.prev=[tx,ty]}else TR.prev=null;
+  for(const p of TR.pts)p.l-=dt/.9;TR.pts=TR.pts.filter(p=>p.l>0);if(TR.pts.length>900)TR.pts.splice(0,TR.pts.length-900);
+  if(!TR.pts.length)return;
+  const g1=TR.m1.getContext('2d'),g2=TR.m2.getContext('2d'),tk=TR.tk.getContext('2d');g1.clearRect(0,0,FW,FH);g1.fillStyle='#000';
+  for(const p of TR.pts){const k=Math.pow(p.l,.7);g1.beginPath();g1.arc(p.x,p.y,p.r*k,0,7);g1.fill()}
+  g2.clearRect(0,0,FW,FH);if(gooOK)g2.filter='url(#goo)';g2.drawImage(TR.m1,0,0);g2.filter='none';
+  tk.globalCompositeOperation='source-over';tk.clearRect(0,0,FW,FH);tk.drawImage(TR.m2,0,0,FW,FH);tk.globalCompositeOperation='source-in';drawHelm(tk,now);tk.globalCompositeOperation='source-over';
+  fg.drawImage(TR.tk,0,0,FW,FH)}
 /* marquees */
 const fill=(el,arr)=>{const h=arr.map(s=>`<span>${s}</span>`).join('');el.innerHTML=h+h+h};
 fill($('#q1'),['5× hackathon winner —','Aspiring AI researcher —','IIIT Dharwad —']);
