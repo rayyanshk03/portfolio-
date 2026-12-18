@@ -430,9 +430,9 @@ const topo=contour($('#topo')),mtopo=contour($('#mtopo')),ftopo=contour($('#fcv'
 /* hero: portrait, helmet on hover, neural view on scroll */
 const fc=$('#fc'),fg=fc.getContext('2d'),pimg=new Image();let HELM=null,hy=0,hp=0;let FW=0,FH=0,neural=null,helmL=null,rad=0,lx=0,ly=0,locked=false,heroOn=true,nr=0;
 const layer=()=>{const d=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas');c.width=FW*d;c.height=FH*d;const g=c.getContext('2d');g.scale(d,d);return [c,g]};
-const TR={pts:[],prev:null,last:0,m1:document.createElement('canvas'),m2:document.createElement('canvas'),tk:document.createElement('canvas'),intro:0};
+const TR={pts:[],prev:null,last:0,m1:document.createElement('canvas'),m2:document.createElement('canvas'),tk:document.createElement('canvas'),gk:document.createElement('canvas'),intro:0};
 const gooOK='filter' in CanvasRenderingContext2D.prototype;
-const buildHero=()=>{if(!pimg.naturalWidth)return;const d=Math.min(2,devicePixelRatio||1);FW=fc.clientWidth;FH=fc.clientHeight;if(!FW)return;fc.width=FW*d;fc.height=FH*d;fg.setTransform(d,0,0,d,0,0);lx=FW*.54;ly=FH*.4;TR.m1.width=TR.m2.width=FW;TR.m1.height=TR.m2.height=FH;TR.tk.width=FW*d;TR.tk.height=FH*d;TR.tk.getContext('2d').setTransform(d,0,0,d,0,0);if(!TR.intro&&!still)TR.intro=performance.now()+3500;
+const buildHero=()=>{if(!pimg.naturalWidth)return;const d=Math.min(2,devicePixelRatio||1);FW=fc.clientWidth;FH=fc.clientHeight;if(!FW)return;fc.width=FW*d;fc.height=FH*d;fg.setTransform(d,0,0,d,0,0);lx=FW*.54;ly=FH*.4;TR.m1.width=TR.m2.width=FW;TR.m1.height=TR.m2.height=FH;TR.tk.width=TR.gk.width=FW*d;TR.tk.height=TR.gk.height=FH*d;TR.tk.getContext('2d').setTransform(d,0,0,d,0,0);TR.gk.getContext('2d').setTransform(d,0,0,d,0,0);if(!TR.intro&&!still)TR.intro=performance.now()+3500;
   const o=document.createElement('canvas');o.width=FW;o.height=FH;const og=o.getContext('2d');og.drawImage(pimg,0,0,FW,FH);let px;try{px=og.getImageData(0,0,FW,FH).data}catch(e){neural=null;drawFace(performance.now());return}
   const [n,ng]=layer();ng.drawImage(pimg,0,0,FW,FH);ng.globalCompositeOperation='source-in';ng.fillStyle='#1c1f17';ng.fillRect(0,0,FW,FH);ng.globalCompositeOperation='source-over';
   const st=Math.max(4,Math.round(FW/90)),lum=(x,y)=>{x=Math.max(0,Math.min(FW-1,x|0));y=Math.max(0,Math.min(FH-1,y|0));const i=(y*FW+x)*4;return px[i+3]<128?-1:(px[i]*.3+px[i+1]*.59+px[i+2]*.11)/255};
@@ -462,7 +462,10 @@ $('#lk').addEventListener('click',()=>setLock(!locked));
 fc.addEventListener('click',()=>{if(!fine)setLock(!locked)});
 setLock(false);
 function drawFace(now){if(!FW||!pimg.naturalWidth)return;
-  {const pct=still?0:Math.round(clamp((scrollY-innerHeight*.06)/(innerHeight*.55))*100);if(pct!==drawFace.p){drawFace.p=pct;$('#lockl').textContent=pct>1?`Neural view · ${pct}%`:locked?'Helmet on':(fine?'Hover to try the helmet':'Tap to try the helmet')}}fg.clearRect(0,0,FW,FH);const np0=still?0:clamp((scrollY-innerHeight*.06)/(innerHeight*.55));if(HELM&&!locked&&gimg.naturalWidth&&np0<1){fg.globalAlpha=.72*(1-np0);fg.drawImage(gimg,...helmRect(FW,FH));fg.globalAlpha=1}
+  {const pct=still?0:Math.round(clamp((scrollY-innerHeight*.06)/(innerHeight*.55))*100);if(pct!==drawFace.p){drawFace.p=pct;$('#lockl').textContent=pct>1?`Neural view · ${pct}%`:locked?'Helmet on':(fine?'Hover to try the helmet':'Tap to try the helmet')}}fg.clearRect(0,0,FW,FH);const np0=still?0:clamp((scrollY-innerHeight*.06)/(innerHeight*.55));if(HELM&&!locked&&gimg.naturalWidth&&np0<1){const [x,y,w,h]=helmRect(FW,FH),gk=TR.gk.getContext('2d'),T=still?.5:(now/1000%5.6)/5.6,c=y-h*.12+h*1.1*(.5-.5*Math.cos(T*Math.PI*2)),bh=h*.3;
+    gk.globalCompositeOperation='source-over';gk.clearRect(0,0,FW,FH);gk.drawImage(gimg,x,y,w,h);gk.drawImage(gimg,x,y,w,h);gk.globalCompositeOperation='destination-in';
+    const gr=gk.createLinearGradient(0,c-bh,0,c+bh);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.35,'rgba(0,0,0,1)');gr.addColorStop(.65,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');gk.fillStyle=gr;gk.fillRect(0,c-bh,FW,bh*2);gk.globalCompositeOperation='source-over';
+    fg.globalAlpha=1-np0;fg.drawImage(TR.gk,0,0,FW,FH);fg.globalAlpha=1}
   if(locked&&HELM)withHelm(fg,now);else fg.drawImage(pimg,0,0,FW,FH);
   const cx0=FW*.54,cy0=FH*.42,np=still?0:clamp((scrollY-innerHeight*.06)/(innerHeight*.55));nr+=((np*np*(3-2*np))*Math.hypot(FW,FH)-nr)*(still?1:.14);
   if(neural&&nr>1){fg.save();fg.beginPath();fg.arc(cx0,cy0,nr,0,7);fg.clip();fg.clearRect(0,0,FW,FH);fg.drawImage(neural,0,0,FW,FH);fg.restore();if(nr<Math.hypot(FW,FH)*.92){fg.strokeStyle='#c8553d';fg.lineWidth=1.5;fg.beginPath();fg.arc(cx0,cy0,nr,0,7);fg.stroke()}
@@ -470,9 +473,13 @@ function drawFace(now){if(!FW||!pimg.naturalWidth)return;
   if(!HELM||locked)return;
   const r=fc.getBoundingClientRect(),dt=Math.min(.05,(now-(TR.last||now))/1000);TR.last=now;
   let tx=mx-r.left,ty=my-r.top,over=tx>-40&&tx<FW+40&&ty>-40&&ty<FH+40&&now-lastMove<120;
-  if(TR.intro&&now>TR.intro&&now<TR.intro+1100&&!over){const k=(now-TR.intro)/1100,e=k*k*(3-2*k);tx=FW*(.2+.68*e);ty=FH*(.36-.2*Math.sin(e*Math.PI)+.08*e);over=true}
   if(over&&np<.5&&!still){if(TR.prev){const dx=tx-TR.prev[0],dy=ty-TR.prev[1],dd=Math.hypot(dx,dy),n=Math.min(40,Math.ceil(dd/5));const rr=Math.min(FW*.13,16+dd*1.15);for(let i=1;i<=n;i++)TR.pts.push({x:TR.prev[0]+dx*i/n,y:TR.prev[1]+dy*i/n,r:rr*(.85+Math.random()*.3),l:1})}TR.prev=[tx,ty]}else TR.prev=null;
   for(const p of TR.pts)p.l-=dt/.9;TR.pts=TR.pts.filter(p=>p.l>0);if(TR.pts.length>900)TR.pts.splice(0,TR.pts.length-900);
+  if(TR.intro&&!still&&np<.5){if(now-lastMove>7000&&now-TR.intro>9000)TR.intro=now;const t=(now-TR.intro)/1000;
+    if(t>0&&t<1.6){const [hx,hy0,hw,hh]=helmRect(FW,FH);[[.16,.13],[.33,.1],[.47,.08],[.7,.13]].forEach(([b,bhh],i)=>{const u=(t-i*.14)/.95;if(u<=0||u>=1)return;
+      const inn=Math.min(1,u/.38),out=Math.max(0,(u-.62)/.38),e=v=>v*v*(3-2*v),dir=i%2?-1:1,a=e(inn),z=e(out);
+      const x0=dir>0?hx+hw*z:hx+hw*(1-a),x1=dir>0?hx+hw*a:hx+hw*(1-z);if(x1-x0<1)return;
+      fg.save();fg.beginPath();fg.rect(x0-10,hy0+hh*b,x1-x0+20,hh*bhh);fg.clip();fg.translate(dir*hw*.03*(1-a+z),0);drawHelm(fg,now);fg.restore()})}}
   if(!TR.pts.length)return;
   const g1=TR.m1.getContext('2d'),g2=TR.m2.getContext('2d'),tk=TR.tk.getContext('2d');g1.clearRect(0,0,FW,FH);g1.fillStyle='#000';
   for(const p of TR.pts){const k=Math.pow(p.l,.7);g1.beginPath();g1.arc(p.x,p.y,p.r*k,0,7);g1.fill()}
