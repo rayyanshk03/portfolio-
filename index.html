@@ -612,35 +612,6 @@ if(matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{cons
 b.addEventListener('pointerenter',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--fx',(e.clientX-r.left)+'px');b.style.setProperty('--fy',(e.clientY-r.top)+'px')});
 b.addEventListener('click',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=b.getBoundingClientRect(),cols=['#C8553D','#E07A5F','#B9BEA6','#1C1F17','#F1EFE7'];
   for(let i=0;i<14;i++){const d=document.createElement('i'),a=Math.PI*2*i/14+Math.random()*.4,v=40+Math.random()*50;d.className='hi-dot';d.style.left=(r.left+r.width/2-4)+'px';d.style.top=(r.top+r.height/2-4)+'px';d.style.background=cols[i%5];d.style.setProperty('--dx',Math.cos(a)*v+'px');d.style.setProperty('--dy',Math.sin(a)*v+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),850)}})})();
-
-/* Live favicon: your signature, breathing gently, inside a red ring that fills as you scroll.
-   When the tab is hidden it runs F1 start lights, one per second, then "lights out". */
-(()=>{/* Safari ignores favicons that scripts swap in, so leave it the static signature icons */
-if(/^((?!chrome|chromium|crios|edg|android|fxios|firefox).)*safari/i.test(navigator.userAgent))return;
-const S=64,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
-const lk=document.createElement('link');lk.rel='icon';lk.type='image/png';
-document.querySelectorAll('link[rel="icon"]').forEach(l=>l.remove());document.head.appendChild(lk);
-const T0=document.title;let prog=0,lights=-1,hideT=[],last='',sig=null;
-const mkSig=()=>{const ps=[...document.querySelectorAll('#monosig path')].map(p=>p.getAttribute('d')).filter(Boolean);if(!ps.length)return;
-  sig=new Image();sig.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="47.3 258.2 877.1 877.1"><g fill="none" stroke="#F1EFE7" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">${ps.map(d=>`<path d="${d}"/>`).join('')}</g></svg>`)};
-const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
-const base=()=>{g.clearRect(0,0,S,S);g.fillStyle='#1C1F17';rr(0,0,S,S,14);g.fill()};
-const draw=t=>{base();
-  if(lights>=0){for(let i=0;i<5;i++){const on=i<lights,x=8+i*12;g.fillStyle=on?'#E5402F':'#3a3f31';g.beginPath();g.arc(x,24,5,0,7);g.fill();g.beginPath();g.arc(x,40,5,0,7);g.fill();
-      if(on){g.fillStyle='rgba(229,64,47,.35)';g.beginPath();g.arc(x,24,8,0,7);g.fill()}}}
-  else{g.strokeStyle='#3a3f31';g.lineWidth=4;g.beginPath();g.arc(32,32,26,0,7);g.stroke();
-    if(prog>.005){g.strokeStyle='#E07A5F';g.lineCap='round';g.beginPath();g.arc(32,32,26,-Math.PI/2,-Math.PI/2+Math.PI*2*prog);g.stroke()}
-    if(!sig)mkSig();if(sig&&sig.complete&&sig.naturalWidth){const p=.5+.5*Math.sin(t/300),w=44+p*2;g.drawImage(sig,32-w/2,32-w/2,w,w)}}
-  const u=c.toDataURL('image/png');if(u!==last){lk.href=u;last=u}};
-const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog=h>0?Math.min(1,scrollY/h):0};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-let iv=setInterval(()=>draw(performance.now()),140);document.fonts&&document.fonts.load('400 36px Gloock').then(()=>draw(performance.now()));
-document.addEventListener('visibilitychange',()=>{hideT.forEach(clearTimeout);hideT=[];
-  if(document.hidden){clearInterval(iv);lights=0;draw(0);document.title='Rayyan · lights coming on…';
-    for(let i=1;i<=5;i++)hideT.push(setTimeout(()=>{lights=i;draw(0);document.title='🔴'.repeat(i)+'⚫'.repeat(5-i)+'  Rayyan'},i*1000));
-    hideT.push(setTimeout(()=>{lights=0;draw(0);document.title='Lights out! Come back 🏁'},6000+Math.random()*1500))}
-  else{lights=-1;document.title='Welcome back 🏁';hideT.push(setTimeout(()=>document.title=T0,1600));iv=setInterval(()=>draw(performance.now()),140);draw(performance.now())}});
-})();
 </script>
 </body>
 </html>
