@@ -579,6 +579,10 @@ const frame=now=>{if(lenis)lenis.raf(now);t+=.016;const y=scrollY;vel+=((y-lastY
   requestAnimationFrame(frame)};
 requestAnimationFrame(frame);
 }
+
+/* In the Claude artifact viewer plain download links are blocked: save the résumé through its downloads capability instead. Elsewhere the normal link is used. */
+if(window.claude&&typeof claude.use==='function'){claude.use('downloads').then(dl=>{if(!dl)return;const URL_='assets/Rayyan-Shaikh-Resume.pdf';let blob=null;const get=()=>blob?Promise.resolve(blob):fetch(URL_).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>blob=b);get().catch(()=>{});
+document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(!a)return;e.preventDefault();get().then(b=>dl.save({filename:'Rayyan-Shaikh-Resume.pdf',data:b})).catch(()=>{})},true)}).catch(()=>{})}
 </script>
 </body>
 </html>
