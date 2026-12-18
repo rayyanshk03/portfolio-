@@ -3,7 +3,7 @@
 My personal portfolio: AI/ML projects, hackathon wins and photography, in an editorial olive, bone and red design.
 
 - Self-drawing signature intro, animated contour-line background and smooth scrolling (Lenis)
-- Hero avatar with a real-time 3D racing helmet (three.js) revealed under the cursor and lockable with the button, pinned while a neural-network view grows over it as you scroll
+- Hero avatar wearing a Brazil GP racing helmet, revealed under the cursor and lockable with the button, pinned while a neural-network view grows over it as you scroll
 - Calligraphy signature that writes itself as you scroll, built from vector pen strokes
 - Avatar rising in the footer, with the helmet on hover or tap
 - Photo trail from behind the lens, with scroll-driven reveals and parallax
