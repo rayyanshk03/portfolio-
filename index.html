@@ -317,7 +317,7 @@ body[data-tone=dark] .mono,.open .mono{color:var(--bone)}
     <div><b data-n="1" data-p="#">0</b><span>HackMaze VLSI Hackathon 2026</span></div>
     <div><b data-n="95.6" data-d="1">0</b><span>JEE Main percentile</span></div>
     <div><b data-n="97.8" data-d="1">0</b><span>MHT-CET percentile</span></div>
-    <div><b data-n="8.5" data-d="1">0</b><span>CGPA, 3rd semester</span></div>
+    <div><b data-n="8.4" data-d="1">0</b><span>CGPA, 5th semester</span></div>
   </div>
 </div></section>
 
@@ -513,7 +513,7 @@ $('#dr .x').addEventListener('click',closeDr);$('#dr .bk').addEventListener('cli
 addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);closeDr()}});
 
 /* experience + honours */
-const exp=[['AI model evaluation','Outlier','Oct – Dec 2026','Evaluated and rated AI model outputs for quality, accuracy and reasoning.'],['Open source contributor','GirlScript Summer of Code','May 2026 – now','Shipping features, fixing bugs and improving docs through pull requests and code review.'],['Videography lead','Iridescence, IIIT Dharwad','Apr 2026 – now','Leading the videography team for the institute’s annual cultural festival: coverage, promos and post-production.'],['Content team lead','GDSC, IIIT Dharwad','Mar 2026 – now','Leading technical articles, event promotions and community content across teams.'],['Open source contributor','Hacktoberfest','Oct – Nov 2025','Contributed pull requests and resolved issues with maintainers on GitHub.'],['B.Tech, computer science','IIIT Dharwad','2024 – 2028','Minor in generative AI. CGPA 8.5 after the 3rd semester.']];
+const exp=[['AI model evaluation','Outlier','Oct – Dec 2026','Evaluated and rated AI model outputs for quality, accuracy and reasoning.'],['Open source contributor','GirlScript Summer of Code','May 2026 – now','Shipping features, fixing bugs and improving docs through pull requests and code review.'],['Videography lead','Iridescence, IIIT Dharwad','Apr 2026 – now','Leading the videography team for the institute’s annual cultural festival: coverage, promos and post-production.'],['Content team lead','GDSC, IIIT Dharwad','Mar 2026 – now','Leading technical articles, event promotions and community content across teams.'],['Open source contributor','Hacktoberfest','Oct – Nov 2025','Contributed pull requests and resolved issues with maintainers on GitHub.'],['B.Tech, computer science','IIIT Dharwad','2024 – 2028','Minor in generative AI. CGPA 8.4 after the 5th semester.']];
 $('#rows').innerHTML=exp.map(e=>`<div class="row fu"><b>${e[0]}</b><i>${e[1]}</i><small>${e[2]}</small><p>${e[3]}</p></div>`).join('');
 const aw=[['1st','HackMaze VLSI Hackathon 2026, IIIT Dharwad'],['3rd','HackWithChennai 2.0, national hackathon'],['3rd','HAL Aerothon 2026'],['R1 win','FarAway Hackathon 2026, qualified for Round 2'],['Top 15','HackWithMumbai 3.0, national hackathon'],['Scholar','Qualified for the Maharashtra scholarship'],['National','Selected for national-level abacus, 2017'],['95.6 / 97.8','JEE Main and MHT-CET percentiles']];
 $('#aw').innerHTML=aw.map(a=>`<div class="fu"><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
