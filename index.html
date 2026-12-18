@@ -86,9 +86,6 @@ body[data-tone=dark] .mono,.open .mono{color:var(--bone)}
 @media(pointer:coarse){#face{cursor:auto}}
 @media(max-width:640px){#face{height:auto;width:min(115vw,560px)}}
 #face canvas{width:100%;height:100%;display:block}
-#hero .w1{position:absolute;left:max(2vw,12px);bottom:24px;z-index:3;width:min(230px,44vw);border:1px solid #1c1f1733;border-radius:10px;padding:12px;background:#f1efe7cc;backdrop-filter:blur(6px)}
-#hero .w1 b{display:block;font:800 18px/1.05 var(--sans);font-stretch:110%;text-transform:uppercase;margin-top:6px}
-#hero .w1 span{color:var(--mute)}
 #badge{position:absolute;left:max(2vw,12px);top:50%;width:110px;height:110px;z-index:3;transform:translateY(-50%)}
 #badge svg{animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -265,7 +262,7 @@ body[data-tone=dark] .mono,.open .mono{color:var(--bone)}
 #split .c:first-child{align-items:start;text-align:left}
 .row{grid-template-columns:minmax(0,1fr)}
 #badge{display:none}
-#hero .w1{width:52vw}
+
 #lock .sm{display:none}
 .trail .ph2{grid-column:1/-1!important}
 .pc .ds{display:none}
@@ -299,7 +296,6 @@ body[data-tone=dark] .mono,.open .mono{color:var(--bone)}
   <div class="ttl"><h1><span class="G">Rayyan</span><span class="S">Shaikh</span></h1><p class="sm">AI / ML engineer · IIIT Dharwad · Class of 2028</p></div>
   <div id="badge" aria-hidden="true"><svg viewBox="0 0 110 110"><defs><path id="bc" d="M55 55 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/></defs><text font-family="Mona Sans,sans-serif" font-weight="800" font-size="10.5" letter-spacing="1.6" fill="#1c1f17"><textPath href="#bc">5× HACKATHON WINNER · 5× HACKATHON WINNER ·</textPath></text></svg><b>5×</b></div>
   <div id="face"><canvas id="fc" aria-label="Cut-out portrait of Rayyan. Hovering shows him in a racing helmet; scrolling turns the portrait into a neural-network rendering."></canvas></div>
-  <div class="w1"><span class="sm">Latest win</span><b>1st place · HackMaze 2026</b><span style="font-size:13px">36-hour national VLSI hackathon</span></div>
   <div id="lock"><span class="sm" id="lockl">Hover to try the helmet</span><button id="lk" aria-pressed="false" aria-label="Keep the helmet on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 13.5C3.5 7.7 7.6 4 12.6 4c4.4 0 7.9 3.2 7.9 8.3 0 2.6-.8 4.9-2.2 6.6H7.2c-2.3 0-3.7-2.2-3.7-5.4Z"/><path d="M9 10.5h11.3M9 10.5c0 2 .6 3.4 1.8 4.3h9"/><path d="M5 18.9h12.6"/></svg></button></div>
 </div></section>
 
