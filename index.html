@@ -610,6 +610,32 @@ if(matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{cons
 b.addEventListener('pointerenter',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--fx',(e.clientX-r.left)+'px');b.style.setProperty('--fy',(e.clientY-r.top)+'px')});
 b.addEventListener('click',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=b.getBoundingClientRect(),cols=['#C8553D','#E07A5F','#B9BEA6','#1C1F17','#F1EFE7'];
   for(let i=0;i<14;i++){const d=document.createElement('i'),a=Math.PI*2*i/14+Math.random()*.4,v=40+Math.random()*50;d.className='hi-dot';d.style.left=(r.left+r.width/2-4)+'px';d.style.top=(r.top+r.height/2-4)+'px';d.style.background=cols[i%5];d.style.setProperty('--dx',Math.cos(a)*v+'px');d.style.setProperty('--dy',Math.sin(a)*v+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),850)}})})();
+
+/* Live favicon: "R." with a red ring that fills as you scroll and a pulsing dot.
+   When the tab is hidden it runs F1 start lights, one per second, then "lights out". */
+(()=>{const S=64,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
+const lk=document.createElement('link');lk.rel='icon';lk.type='image/png';
+document.querySelectorAll('link[rel="icon"]').forEach(l=>l.remove());document.head.appendChild(lk);
+const T0=document.title;let prog=0,lights=-1,hideT=[],last='';
+const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
+const base=()=>{g.clearRect(0,0,S,S);g.fillStyle='#1C1F17';rr(0,0,S,S,14);g.fill()};
+const draw=t=>{base();
+  if(lights>=0){for(let i=0;i<5;i++){const on=i<lights,x=8+i*12;g.fillStyle=on?'#E5402F':'#3a3f31';g.beginPath();g.arc(x,24,5,0,7);g.fill();g.beginPath();g.arc(x,40,5,0,7);g.fill();
+      if(on){g.fillStyle='rgba(229,64,47,.35)';g.beginPath();g.arc(x,24,8,0,7);g.fill()}}}
+  else{g.strokeStyle='#3a3f31';g.lineWidth=4;g.beginPath();g.arc(32,32,26,0,7);g.stroke();
+    if(prog>.005){g.strokeStyle='#E07A5F';g.lineCap='round';g.beginPath();g.arc(32,32,26,-Math.PI/2,-Math.PI/2+Math.PI*2*prog);g.stroke()}
+    g.fillStyle='#F1EFE7';g.font='400 36px Gloock,Georgia,serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText('R',30,45);
+    const p=.5+.5*Math.sin(t/260);g.fillStyle='#C8553D';g.beginPath();g.arc(44,42,3.2+p*1.6,0,7);g.fill()}
+  const u=c.toDataURL('image/png');if(u!==last){lk.href=u;last=u}};
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog=h>0?Math.min(1,scrollY/h):0};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+let iv=setInterval(()=>draw(performance.now()),140);document.fonts&&document.fonts.load('400 36px Gloock').then(()=>draw(performance.now()));
+document.addEventListener('visibilitychange',()=>{hideT.forEach(clearTimeout);hideT=[];
+  if(document.hidden){clearInterval(iv);lights=0;draw(0);document.title='Rayyan · lights coming on…';
+    for(let i=1;i<=5;i++)hideT.push(setTimeout(()=>{lights=i;draw(0);document.title='🔴'.repeat(i)+'⚫'.repeat(5-i)+'  Rayyan'},i*1000));
+    hideT.push(setTimeout(()=>{lights=0;draw(0);document.title='Lights out! Come back 🏁'},6000+Math.random()*1500))}
+  else{lights=-1;document.title='Welcome back 🏁';hideT.push(setTimeout(()=>document.title=T0,1600));iv=setInterval(()=>draw(performance.now()),140);draw(performance.now())}});
+})();
 </script>
 </body>
 </html>
