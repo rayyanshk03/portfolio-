@@ -12,7 +12,8 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1C1F17">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Mona+Sans:wdth,wght@75..125,300..900&display=swap" rel="stylesheet">
@@ -614,7 +615,9 @@ b.addEventListener('click',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').
 
 /* Live favicon: your signature, breathing gently, inside a red ring that fills as you scroll.
    When the tab is hidden it runs F1 start lights, one per second, then "lights out". */
-(()=>{const S=64,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
+(()=>{/* Safari ignores favicons that scripts swap in, so leave it the static signature icons */
+if(/^((?!chrome|chromium|crios|edg|android|fxios|firefox).)*safari/i.test(navigator.userAgent))return;
+const S=64,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
 const lk=document.createElement('link');lk.rel='icon';lk.type='image/png';
 document.querySelectorAll('link[rel="icon"]').forEach(l=>l.remove());document.head.appendChild(lk);
 const T0=document.title;let prog=0,lights=-1,hideT=[],last='',sig=null;
