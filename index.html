@@ -124,7 +124,7 @@ body[data-tone=dark] .mono,.open .mono{color:var(--bone)}
 #lens .hd,#work .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .h2{font:800 clamp(48px,8.4vw,140px)/.86 var(--sans);font-stretch:118%;letter-spacing:-.045em;text-transform:uppercase}
 .h2 .G{font-weight:400;font-stretch:100%}
-.trail{position:relative;margin-top:clamp(40px,6vw,90px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:clamp(60px,9vw,150px)}
+.trail{position:relative;margin-top:clamp(40px,6vw,90px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.6vw,44px);row-gap:clamp(60px,9vw,150px)}
 .ph2{position:relative;will-change:transform}
 .ph2 .cap{margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
 .ph2 .fr{overflow:hidden;border-radius:2px}
@@ -501,7 +501,7 @@ const cIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 $$('[data-n]').forEach(b=>cIO.observe(b));
 
 /* photo trail */
-const photos=[['hyderabad','Hyderabad','Charminar',[1,6],-.06],['gateway','Mumbai','Gateway of India',[8,12],.05],['dome','Looking up','Dome and squinches',[2,6],.08],['taj','Mumbai','Taj Mahal Palace',[7,12],-.04],['say'],['stairs','Up the stairs','Pavilion in sandstone',[1,9],.03],['csmt','Mumbai','CSMT',[9,13],-.07],['boat','Open water','A boat alone',[3,11],.05],['skyline','Mumbai','Skyline in the haze',[1,8],-.05],['arches','Arches','Light through stone',[8,13],.07]];
+const photos=[['hyderabad','Hyderabad','Charminar',[1,6],-.06],['gateway','Mumbai','Gateway of India',[8,12],.05],['dome','Looking up','Dome and squinches',[2,6],.08],['taj','Mumbai','Taj Mahal Palace',[7,12],-.04],['say'],['stairs','Up the stairs','Pavilion in sandstone',[1,8],.03],['csmt','Mumbai','CSMT',[9,13],-.07],['boat','Open water','A boat alone',[3,11],.05],['skyline','Mumbai','Skyline in the haze',[1,8],-.05],['arches','Arches','Light through stone',[9,13],.07]];
 $('#trail').innerHTML=photos.map(p=>p[0]==='say'?`<p class="say fu">It's not just <em>where</em> you point the camera. It's <em>how</em> you see it.<svg viewBox="0 0 400 30" aria-hidden="true"><path class="draw" pathLength="1" d="M6 18 C90 6 200 26 300 12 S380 16 394 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></p>`:`<figure class="ph2" style="grid-column:${p[3][0]}/${p[3][1]}" data-sp="${p[4]}"><figcaption class="cap sm"><span>${p[1]}</span><span style="color:var(--mute)">${p[2]}</span></figcaption><div class="fr"><img src="assets/${p[0]}.webp" alt="${p[2]}, ${p[1]}" loading="lazy"></div></figure>`).join('');
 const phs=$$('.ph2');
 
